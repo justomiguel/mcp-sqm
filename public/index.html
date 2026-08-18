@@ -1,10 +1,91 @@
-<h1>MCP for Next.js</h1>
-
-<p>Protocol is mounted below /.</p>
-
-<p>
-  <a
-    href="https://vercel.com/templates/next.js/model-context-protocol-mcp-with-next-js"
-    >Clone template on Vercel</a
-  >
-</p>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCP Mindicador · SQM</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1419;
+        --card: #1a222c;
+        --text: #e8eef4;
+        --muted: #9aa8b6;
+        --accent: #3dd6c6;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+      h1 {
+        font-size: 1.8rem;
+        margin: 0 0 8px;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.9rem;
+      }
+      pre {
+        background: var(--card);
+        padding: 16px;
+        overflow: auto;
+        border-radius: 10px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .badge {
+        display: inline-block;
+        background: #14343a;
+        color: var(--accent);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-bottom: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">MCP para la clase</span>
+      <h1>Cotizaciones de Chile vía mindicador.cl</h1>
+      <p>
+        Servidor MCP stateless montado en <code>/mcp</code>. Usa
+        <a href="https://mindicador.cl/api">mindicador.cl</a> para devolver el
+        dólar observado y el resto de indicadores (UF, UTM, euro, cobre, IPC,
+        bitcoin).
+      </p>
+      <h2>Conectar en Cursor</h2>
+      <pre>{
+  "mcpServers": {
+    "mindicador": {
+      "url": "https://TU-DEPLOY.vercel.app/mcp"
+    }
+  }
+}</pre>
+      <h2>Tools</h2>
+      <ul>
+        <li><code>cotizacion_dolar</code> — valor vigente, por fecha o por año</li>
+        <li><code>consultar_indicador</code> — UF, UTM, euro, cobre, etc.</li>
+        <li><code>listar_indicadores</code> — catálogo y valores actuales</li>
+      </ul>
+      <p>
+        Fuente de datos:
+        <a href="https://mindicador.cl/api">https://mindicador.cl/api</a>
+      </p>
+    </main>
+  </body>
+</html>

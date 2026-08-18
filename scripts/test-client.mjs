@@ -5,11 +5,11 @@ import {
 
 const origin =
   process.argv.slice(2).find((argument) => argument !== "--") ||
-  "https://mcp-for-next-js.vercel.app";
+  "http://localhost:3000";
 
 async function main() {
   const client = new Client({
-    name: "mcp-for-next-js-example-client",
+    name: "mcp-sqm-test-client",
     version: "1.0.0",
   });
   const endpoint = new URL("/mcp", `${origin}/`);
@@ -21,13 +21,22 @@ async function main() {
   console.log("Connected", client.getServerCapabilities());
 
   const { tools } = await client.listTools();
-  console.log("Tools", tools);
+  console.log(
+    "Tools",
+    tools.map((tool) => tool.name)
+  );
 
-  const result = await client.callTool({
-    name: "echo",
-    arguments: { message: "Hello from the MCP client" },
+  const dolar = await client.callTool({
+    name: "cotizacion_dolar",
+    arguments: {},
   });
-  console.log("Result", result);
+  console.log("cotizacion_dolar", dolar);
+
+  const listado = await client.callTool({
+    name: "listar_indicadores",
+    arguments: { incluir_valores: false },
+  });
+  console.log("listar_indicadores", listado);
 
   await client.close();
 }
